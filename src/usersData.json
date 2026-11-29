@@ -32,35 +32,35 @@
     },
     {
       "name": "ysc",
-      "score": 155.7,
-      "count": 19,
-      "avgRank": 2.16,
-      "firstRate": 26.31,
-      "noFourRate": 84.21
+      "score": 308.7,
+      "count": 24,
+      "avgRank": 2.05,
+      "firstRate": 29.16,
+      "noFourRate": 87.49
     },
     {
       "name": "yy",
-      "score": -176,
-      "count": 13,
-      "avgRank": 2.89,
-      "firstRate": 0,
-      "noFourRate": 76.93
+      "score": -83.4,
+      "count": 18,
+      "avgRank": 2.64,
+      "firstRate": 11.11,
+      "noFourRate": 77.79
     },
     {
       "name": "neo",
-      "score": 113.3,
-      "count": 5,
-      "avgRank": 2,
-      "firstRate": 60,
-      "noFourRate": 80
+      "score": 43.7,
+      "count": 7,
+      "avgRank": 2.43,
+      "firstRate": 42.86,
+      "noFourRate": 71.43
     },
     {
       "name": "heisenberg",
-      "score": 78.4,
-      "count": 3,
-      "avgRank": 1.67,
-      "firstRate": 33.33,
-      "noFourRate": 100
+      "score": 46.9,
+      "count": 8,
+      "avgRank": 2.38,
+      "firstRate": 25,
+      "noFourRate": 87.5
     },
     {
       "name": "manbin",
@@ -109,6 +109,14 @@
       "avgRank": 3,
       "firstRate": 0,
       "noFourRate": 100
+    },
+    {
+      "name": "ctc",
+      "score": -144.5,
+      "count": 3,
+      "avgRank": 3.67,
+      "firstRate": 0,
+      "noFourRate": 33.33
     }
   ]
 }
