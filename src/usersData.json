@@ -32,35 +32,35 @@
     },
     {
       "name": "ysc",
-      "score": 308.7,
-      "count": 24,
-      "avgRank": 2.05,
-      "firstRate": 29.16,
-      "noFourRate": 87.49
+      "score": 410.8,
+      "count": 57,
+      "avgRank": 2.24,
+      "firstRate": 21.03,
+      "noFourRate": 84.19
     },
     {
       "name": "yy",
-      "score": -83.4,
-      "count": 18,
-      "avgRank": 2.64,
-      "firstRate": 11.11,
-      "noFourRate": 77.79
+      "score": -267.9,
+      "count": 37,
+      "avgRank": 2.74,
+      "firstRate": 13.5,
+      "noFourRate": 70.27
     },
     {
       "name": "neo",
-      "score": 43.7,
-      "count": 7,
-      "avgRank": 2.43,
-      "firstRate": 42.86,
-      "noFourRate": 71.43
+      "score": 8.9,
+      "count": 13,
+      "avgRank": 2.62,
+      "firstRate": 30.77,
+      "noFourRate": 69.23
     },
     {
       "name": "heisenberg",
-      "score": 46.9,
-      "count": 8,
-      "avgRank": 2.38,
-      "firstRate": 25,
-      "noFourRate": 87.5
+      "score": 140.2,
+      "count": 13,
+      "avgRank": 2.24,
+      "firstRate": 38.46,
+      "noFourRate": 84.61
     },
     {
       "name": "manbin",
@@ -72,19 +72,19 @@
     },
     {
       "name": "paradox",
-      "score": -124.4,
-      "count": 7,
-      "avgRank": 3.14,
-      "firstRate": 14.29,
-      "noFourRate": 42.86
+      "score": -67.1,
+      "count": 14,
+      "avgRank": 2.78,
+      "firstRate": 21.42,
+      "noFourRate": 64.29
     },
     {
       "name": "sz",
-      "score": 230.1,
-      "count": 13,
-      "avgRank": 2.04,
-      "firstRate": 53.85,
-      "noFourRate": 84.61
+      "score": 130.6,
+      "count": 28,
+      "avgRank": 2.3,
+      "firstRate": 35.72,
+      "noFourRate": 78.56
     },
     {
       "name": "andrew",
@@ -96,27 +96,91 @@
     },
     {
       "name": "frog",
-      "score": -100.5,
-      "count": 3,
-      "avgRank": 3.33,
-      "firstRate": 0,
-      "noFourRate": 33.33
+      "score": 33.5,
+      "count": 6,
+      "avgRank": 2.5,
+      "firstRate": 33.33,
+      "noFourRate": 66.67
     },
     {
       "name": "angel",
-      "score": -19.3,
-      "count": 1,
-      "avgRank": 3,
-      "firstRate": 0,
-      "noFourRate": 100
+      "score": -43,
+      "count": 13,
+      "avgRank": 2.62,
+      "firstRate": 30.76,
+      "noFourRate": 61.54
     },
     {
       "name": "ctc",
-      "score": -144.5,
-      "count": 3,
-      "avgRank": 3.67,
-      "firstRate": 0,
-      "noFourRate": 33.33
+      "score": -379.4,
+      "count": 30,
+      "avgRank": 2.8,
+      "firstRate": 9.99,
+      "noFourRate": 70.01
+    },
+    {
+      "name": "alex",
+      "score": -157.3,
+      "count": 8,
+      "avgRank": 3,
+      "firstRate": 12.5,
+      "noFourRate": 62.5
+    },
+    {
+      "name": "jay",
+      "score": -25.3,
+      "count": 4,
+      "avgRank": 2.75,
+      "firstRate": 25,
+      "noFourRate": 75
+    },
+    {
+      "name": "miao",
+      "score": 156.3,
+      "count": 6,
+      "avgRank": 1.67,
+      "firstRate": 66.67,
+      "noFourRate": 83.33
+    },
+    {
+      "name": "davidoh",
+      "score": 15,
+      "count": 2,
+      "avgRank": 2,
+      "firstRate": 50,
+      "noFourRate": 100
+    },
+    {
+      "name": "lydia",
+      "score": 74.6,
+      "count": 2,
+      "avgRank": 1,
+      "firstRate": 100,
+      "noFourRate": 100
+    },
+    {
+      "name": "lemon",
+      "score": 33.4,
+      "count": 2,
+      "avgRank": 2,
+      "firstRate": 50,
+      "noFourRate": 100
+    },
+    {
+      "name": "lignum",
+      "score": 63.6,
+      "count": 11,
+      "avgRank": 2.45,
+      "firstRate": 36.36,
+      "noFourRate": 72.73
+    },
+    {
+      "name": "catherine",
+      "score": 27.1,
+      "count": 2,
+      "avgRank": 2,
+      "firstRate": 50,
+      "noFourRate": 100
     }
   ]
 }
