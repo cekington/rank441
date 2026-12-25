@@ -1,9 +1,20 @@
 import { useState } from 'react'
-import chartData from '../usersData.json'
+import { Link } from 'react-router-dom'
+
+// 1. 自动导入 userData 文件夹下的所有用户 json（排除下划线开头的文件）
+const userModules = import.meta.glob('../userData/*.json', { eager: true })
+const users = Object.values(userModules).map((mod) => mod.default || mod)
+
+// 2. 直接在 Chart2D 中定义表头列配置
+const columns = [
+  { key: 'score', label: '段位分' },
+  { key: 'count', label: '总对局数' },
+  { key: 'avgRank', label: '平均顺位' },
+  { key: 'firstRate', label: '一位率' },
+  { key: 'noFourRate', label: '避四率' },
+]
 
 export default function Chart2D() {
-  const { columns, users } = chartData
-
   const [sortKey, setSortKey] = useState('score')
   const [sortOrder, setSortOrder] = useState('desc')
   const [search, setSearch] = useState('')
@@ -146,7 +157,17 @@ export default function Chart2D() {
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  {user.name}
+                  <Link
+                    to={`/${user.name}`}
+                    style={{
+                      color: sortKey === 'name' ? '#2563eb' : '#0f172a',
+                      textDecoration: 'none',
+                    }}
+                    onMouseEnter={(e) => (e.target.style.textDecoration = 'underline')}
+                    onMouseLeave={(e) => (e.target.style.textDecoration = 'none')}
+                  >
+                    {user.name}
+                  </Link>
                 </td>
                 {columns.map((col) => (
                   <td

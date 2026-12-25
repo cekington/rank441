@@ -1,0 +1,40 @@
+{
+  "name": "yy",
+  "score": -267.9,
+  "count": 37,
+  "avgRank": 2.74,
+  "firstRate": 13.5,
+  "noFourRate": 70.27,
+  "recentTen": {
+    "1": {
+      "p1": "yy",
+      "score1": 45000,
+      "p2": "ysc",
+      "score2": 4800,
+      "p3": "sz",
+      "score3": 3400,
+      "p4": "lignum",
+      "score4": 98000
+    },
+    "2" : {
+      "p1": "yy",
+      "score1": 20900,
+      "p2": "ysc",
+      "score2": 20900,
+      "p3": "sz",
+      "score3": 3400,
+      "p4": "lignum",
+      "score4": 98000
+    },
+    "3" : {
+      "p1": "yy",
+      "score1": 14900,
+      "p2": "ysc",
+      "score2": 4800,
+      "p3": "sz",
+      "score3": 3400,
+      "p4": "lignum",
+      "score4": 98000
+    } 
+  }
+}
