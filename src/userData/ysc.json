@@ -1,6 +1,6 @@
 {
   "name": "ysc",
-  "score": -19.7,
+  "score": -9.7,
   "count": 2,
   "avgRank": 3,
   "firstRate": 0,
@@ -26,5 +26,7 @@
       "p4": "ysc",
       "score4": 18600
     }
-  }
+  },
+  "honors": [
+  ]
 }

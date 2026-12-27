@@ -6,6 +6,25 @@ import RecentTenRankChart from './linechartrank'
 const userModules = import.meta.glob('../userData/*.json', { eager: true })
 const users = Object.values(userModules).map((mod) => mod.default || mod)
 
+const TIER_CONFIG = {
+  Gold: {
+    bg: '#fef3c7',
+    border: '#f59e0b',
+  },
+  Platinum: {
+    bg: '#f3e8ff',
+    border: '#a855f7',
+  },
+  Silver: {
+    bg: '#e0f2fe',
+    border: '#38bdf8',
+  },
+  Bronze: {
+    bg: '#ffffff',
+    border: '#cbd5e1',
+  },
+}
+
 export default function UserDetail() {
   const { userName } = useParams()
 
@@ -168,26 +187,123 @@ export default function UserDetail() {
             </div>
           </div>
         </section>
-
-      {/* Section 3：历史记录（留白占位） */}
+      {/* Section 3：历史记录（荣誉展示） */}
       <section>
+        {/* Gold 专属金色动态发光与流光动画 */}
+        <style>{`
+          @keyframes goldGlow {
+            0%, 100% {
+              box-shadow: 0 2px 10px rgba(245, 158, 11, 0.25), 0 0 0 1px rgba(245, 158, 11, 0.2);
+            }
+            50% {
+              box-shadow: 0 4px 20px rgba(245, 158, 11, 0.6), 0 0 12px rgba(251, 191, 36, 0.45);
+            }
+          }
+
+          @keyframes goldShimmer {
+            0% {
+              transform: translateX(-150%) skewX(-25deg);
+            }
+            60%, 100% {
+              transform: translateX(250%) skewX(-25deg);
+            }
+          }
+
+          .honor-card-gold {
+            position: relative;
+            overflow: hidden;
+            animation: goldGlow 2s ease-in-out infinite;
+          }
+
+          .honor-card-gold::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+              90deg,
+              rgba(255, 255, 255, 0) 0%,
+              rgba(255, 255, 255, 0.65) 50%,
+              rgba(255, 255, 255, 0) 100%
+            );
+            animation: goldShimmer 3s infinite;
+            pointer-events: none;
+          }
+        `}</style>
+
         <div style={{ marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <span style={{ width: '4px', height: '20px', backgroundColor: '#64748b', borderRadius: '2px' }} />
+          <span style={{ width: '4px', height: '20px', backgroundColor: '#f59e0b', borderRadius: '2px' }} />
           <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: '700', color: '#0f172a' }}>
-            历史记录
+            历史荣誉
           </h2>
         </div>
 
-        <div
-          style={{
-            minHeight: '140px',
-            backgroundColor: '#ffffff',
-            border: '1px dashed #cbd5e1',
-            borderRadius: '12px',
-            padding: '24px',
-          }}
-        />
-      </section>
+        {!user.honors || user.honors.length === 0 ? (
+          <div
+            style={{
+              backgroundColor: '#ffffff',
+              border: '1px dashed #cbd5e1',
+              borderRadius: '12px',
+              padding: '32px 24px',
+              textAlign: 'center',
+              color: '#94a3b8',
+              fontSize: '0.95rem',
+            }}
+          >
+            暂无历史荣誉记录
+          </div>
+        ) : (
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
+              gap: '16px',
+            }}
+          >
+            {user.honors.map((honor, idx) => {
+              const style = TIER_CONFIG[honor.tier] || TIER_CONFIG.Bronze
+              const isGold = honor.tier === 'Gold'
+
+              return (
+                <div
+                  key={`${honor.date}-${honor.event}-${idx}`}
+                  className={isGold ? 'honor-card-gold' : undefined}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '12px',
+                    padding: '16px 18px',
+                    backgroundColor: style.bg,
+                    border: `1.5px solid ${style.border}`,
+                    borderRadius: '12px',
+                    boxShadow: isGold ? undefined : '0 2px 8px rgba(0, 0, 0, 0.04)',
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: '1.05rem',
+                      fontWeight: '700',
+                      color: '#0f172a',
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                    title={honor.event}
+                  >
+                    {honor.event}
+                  </div>
+                  <span style={{ fontSize: '0.85rem', color: '#64748b', flexShrink: 0 }}>
+                    {honor.date}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+        )}
+      </section>          
     </div>
   )
 }

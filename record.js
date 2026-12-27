@@ -162,6 +162,7 @@ async function main() {
         firstRate: Number(((((Number(u.firstRate) || 0) / 100) * oldCount + entry.isFirst) / newCount * 100).toFixed(2)),
         noFourRate: Number(((((Number(u.noFourRate) || 0) / 100) * oldCount + entry.isNoFour) / newCount * 100).toFixed(2)),
         recentTen: updateRecentTen(u.recentTen, matchRecord),
+        honors: u.honors
       }
     } else {
       userData = {
@@ -174,6 +175,7 @@ async function main() {
         recentTen: {
           1: matchRecord,
         },
+        honors: []
       }
     }
 

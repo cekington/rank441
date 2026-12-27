@@ -1,6 +1,6 @@
 {
   "name": "lignum",
-  "score": -34.3,
+  "score": 15.7,
   "count": 2,
   "avgRank": 3,
   "firstRate": 0,
@@ -26,5 +26,12 @@
       "p4": "ysc",
       "score4": 18600
     }
-  }
+  },
+  "honors": [
+    {
+      "date": "2026-12-26",
+      "tier": "Gold",
+      "event": "S0赛季冠军"
+    }
+  ]
 }
