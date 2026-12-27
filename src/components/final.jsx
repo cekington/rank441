@@ -6,10 +6,10 @@ export default function FinalChart() {
 
   // 1. 处理数据：缺省字段默认为 0，并计算总分
   const processedPlayers = finalData.map((item) => {
-    const hc1 = Number(item.hc1 ?? 0)
-    const hc2 = Number(item.hc2 ?? 0)
-    const hc3 = Number(item.hc3 ?? 0)
-    const hc4 = Number(item.hc4 ?? 0)
+    const hc1 = Number(item.h1 ?? 0)
+    const hc2 = Number(item.h2 ?? 0)
+    const hc3 = Number(item.h3 ?? 0)
+    const hc4 = Number(item.h4 ?? 0)
     // 使用 toFixed(1) 或 Math.round 避免 JS 浮点数精度误差（如 0.1 + 0.2 = 0.30000000000000004）
     const total = Number((hc1 + hc2 + hc3 + hc4).toFixed(2))
 

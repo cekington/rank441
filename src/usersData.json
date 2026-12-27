@@ -32,19 +32,19 @@
     },
     {
       "name": "ysc",
-      "score": 356.6,
-      "count": 58,
-      "avgRank": 2.27,
-      "firstRate": 20.67,
-      "noFourRate": 82.74
+      "score": 402.6,
+      "count": 59,
+      "avgRank": 2.25,
+      "firstRate": 22.01,
+      "noFourRate": 83.03
     },
     {
       "name": "yy",
-      "score": -210.6,
-      "count": 38,
-      "avgRank": 2.69,
-      "firstRate": 15.78,
-      "noFourRate": 71.05
+      "score": -228.1,
+      "count": 40,
+      "avgRank": 2.7,
+      "firstRate": 15,
+      "noFourRate": 70
     },
     {
       "name": "neo",
@@ -104,19 +104,19 @@
     },
     {
       "name": "angel",
-      "score": -31.2,
-      "count": 14,
-      "avgRank": 2.58,
-      "firstRate": 28.56,
-      "noFourRate": 64.29
+      "score": -13.3,
+      "count": 17,
+      "avgRank": 2.54,
+      "firstRate": 29.4,
+      "noFourRate": 64.71
     },
     {
       "name": "ctc",
-      "score": -395.3,
-      "count": 31,
-      "avgRank": 2.81,
-      "firstRate": 9.67,
-      "noFourRate": 70.98
+      "score": -358.8,
+      "count": 34,
+      "avgRank": 2.75,
+      "firstRate": 11.76,
+      "noFourRate": 73.54
     },
     {
       "name": "alex",
@@ -160,11 +160,11 @@
     },
     {
       "name": "lemon",
-      "score": 33.4,
-      "count": 2,
-      "avgRank": 2,
-      "firstRate": 50,
-      "noFourRate": 100
+      "score": -49.5,
+      "count": 5,
+      "avgRank": 2.8,
+      "firstRate": 20,
+      "noFourRate": 80
     },
     {
       "name": "lignum",
