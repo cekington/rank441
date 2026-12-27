@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-const DATA_PATH = path.join(__dirname, 'src', 'usersData.json')
+const DATA_DIR = path.join(__dirname, 'src', 'userData')
 
 const PT_LIST = [30, 10, -10, -30]
 
@@ -17,18 +17,41 @@ const rl = readline.createInterface({
 
 const ask = (question) => new Promise((resolve) => rl.question(question, resolve))
 
+// 在 userData 中按忽略大小写的方式查找已有玩家文件
+function findUserFile(dir, name) {
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json'))
+  const target = `${name.toLowerCase()}.json`
+  const matched = files.find((f) => f.toLowerCase() === target)
+  return matched ? path.join(dir, matched) : path.join(dir, `${name}.json`)
+}
+
+// 更新 recentTen（最新对局放在 "1"，最多保留 10 条）
+function updateRecentTen(oldRecentTen, newMatch) {
+  const existing = Object.keys(oldRecentTen || {})
+    .sort((a, b) => Number(a) - Number(b))
+    .map((k) => oldRecentTen[k])
+
+  const merged = [...existing, newMatch].slice(-10)
+  const result = {}
+  merged.forEach((match, idx) => {
+    result[String(idx + 1)] = match
+  })
+  return result
+}
+
 async function main() {
   console.log('\n🀄 Rank 441 · 四麻战绩自动结算录入工具（支持同分平分顺位点）\n')
 
-  if (!fs.existsSync(DATA_PATH)) {
-    console.error('❌ 找不到数据文件:', DATA_PATH)
-    process.exit(1)
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true })
   }
 
-  const rawContent = fs.readFileSync(DATA_PATH, 'utf-8')
-  const data = JSON.parse(rawContent)
+  const existingUsers = fs
+    .readdirSync(DATA_DIR)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => path.basename(f, '.json'))
 
-  console.log('当前已有雀士:', data.users.map((u) => u.name).join(', ') || '暂无')
+  console.log('当前已有雀士:', existingUsers.join(', ') || '暂无')
   console.log('请依次输入本局 4 位雀士的 ID 和终局点数（顺序随意）：\n')
 
   const rawEntries = []
@@ -50,6 +73,7 @@ async function main() {
 
     rawEntries.push({ name, gameScore })
   }
+
   // 按点数从高到低排序并计算同分平分顺位与段位分
   const sorted = [...rawEntries].sort((a, b) => b.gameScore - a.gameScore)
   const rankedEntries = []
@@ -59,7 +83,8 @@ async function main() {
     while (j + 1 < sorted.length && sorted[j + 1].gameScore === sorted[i].gameScore) j++
 
     const tieCount = j - i + 1
-    let sumPt = 0, sumRank = 0
+    let sumPt = 0
+    let sumRank = 0
     for (let k = i; k <= j; k++) {
       sumPt += PT_LIST[k]
       sumRank += k + 1
@@ -85,6 +110,7 @@ async function main() {
     }
     i = j + 1
   }
+
   // 核对总点数并展示结果
   const totalPoints = rankedEntries.reduce((sum, item) => sum + item.gameScore, 0)
   console.log('\n📋 自动结算结果核对（同分已自动平分）：')
@@ -97,44 +123,65 @@ async function main() {
     console.log(`   第 ${e.rank} 位: ${e.name} | 点数: ${e.gameScore} | 段位分: ${ptStr}`)
   })
 
-  const confirm = (await ask('\n确认写入数据文件？(y/n): ')).trim().toLowerCase()
+  const confirm = (await ask('\n确认写入 userData/*.json？(y/n): ')).trim().toLowerCase()
   if (confirm !== 'y') {
     console.log('已取消写入。')
     rl.close()
     return
   }
 
-  // 更新每位玩家的累计战绩
-  rankedEntries.forEach((entry) => {
-    const idx = data.users.findIndex((u) => u.name.toLowerCase() === entry.name.toLowerCase())
+  // 构造本局 recentTen 记录（按点数从高到低 p1 ~ p4）
+  const matchRecord = {
+    p1: rankedEntries[0].name,
+    score1: rankedEntries[0].gameScore,
+    p2: rankedEntries[1].name,
+    score2: rankedEntries[1].gameScore,
+    p3: rankedEntries[2].name,
+    score3: rankedEntries[2].gameScore,
+    p4: rankedEntries[3].name,
+    score4: rankedEntries[3].gameScore,
+  }
 
-    if (idx > -1) {
-      const u = data.users[idx]
+  // 逐个更新玩家的 <userName>.json 文件
+  const updatedFiles = []
+  rankedEntries.forEach((entry) => {
+    const filePath = findUserFile(DATA_DIR, entry.name)
+    let userData
+
+    if (fs.existsSync(filePath)) {
+      const u = JSON.parse(fs.readFileSync(filePath, 'utf-8'))
       const oldCount = Number(u.count) || 0
       const newCount = oldCount + 1
 
-      data.users[idx] = {
+      userData = {
         ...u,
+        name: u.name || entry.name,
         score: Number(((Number(u.score) || 0) + entry.ptDelta).toFixed(2)),
         count: newCount,
         avgRank: Number((((Number(u.avgRank) || 0) * oldCount + entry.rank) / newCount).toFixed(2)),
         firstRate: Number(((((Number(u.firstRate) || 0) / 100) * oldCount + entry.isFirst) / newCount * 100).toFixed(2)),
         noFourRate: Number(((((Number(u.noFourRate) || 0) / 100) * oldCount + entry.isNoFour) / newCount * 100).toFixed(2)),
+        recentTen: updateRecentTen(u.recentTen, matchRecord),
       }
     } else {
-      data.users.push({
+      userData = {
         name: entry.name,
         score: entry.ptDelta,
         count: 1,
         avgRank: entry.rank,
         firstRate: Number((entry.isFirst * 100).toFixed(2)),
         noFourRate: Number((entry.isNoFour * 100).toFixed(2)),
-      })
+        recentTen: {
+          1: matchRecord,
+        },
+      }
     }
+
+    fs.writeFileSync(filePath, JSON.stringify(userData, null, 2), 'utf-8')
+    updatedFiles.push(path.basename(filePath))
   })
 
-  fs.writeFileSync(DATA_PATH, JSON.stringify(data, null, 2), 'utf-8')
-  console.log('\n✅ 成功更新 src/data/usersData.json！')
+  console.log(`\n✅ 成功更新以下文件：${updatedFiles.join(', ')}`)
 
   const deploy = (await ask('是否立即发布更新到 GitHub Pages？(y/n): ')).trim().toLowerCase()
   if (deploy === 'y') {

@@ -1,40 +1,30 @@
 {
   "name": "yy",
-  "score": -267.9,
-  "count": 37,
-  "avgRank": 2.74,
-  "firstRate": 13.5,
-  "noFourRate": 70.27,
+  "score": -31.8,
+  "count": 2,
+  "avgRank": 3,
+  "firstRate": 0,
+  "noFourRate": 100,
   "recentTen": {
     "1": {
-      "p1": "yy",
-      "score1": 45000,
+      "p1": "manbin",
+      "score1": 33600,
       "p2": "ysc",
-      "score2": 4800,
-      "p3": "sz",
-      "score3": 3400,
+      "score2": 31700,
+      "p3": "yy",
+      "score3": 18800,
       "p4": "lignum",
-      "score4": 98000
+      "score4": 15900
     },
-    "2" : {
-      "p1": "yy",
-      "score1": 20900,
-      "p2": "ysc",
-      "score2": 20900,
-      "p3": "sz",
-      "score3": 3400,
-      "p4": "lignum",
-      "score4": 98000
-    },
-    "3" : {
-      "p1": "yy",
-      "score1": 14900,
-      "p2": "ysc",
-      "score2": 4800,
-      "p3": "sz",
-      "score3": 3400,
-      "p4": "lignum",
-      "score4": 98000
-    } 
+    "2": {
+      "p1": "manbin",
+      "score1": 42200,
+      "p2": "lignum",
+      "score2": 19800,
+      "p3": "yy",
+      "score3": 19400,
+      "p4": "ysc",
+      "score4": 18600
+    }
   }
 }

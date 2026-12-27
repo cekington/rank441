@@ -1,0 +1,30 @@
+{
+  "name": "ysc",
+  "score": -19.7,
+  "count": 2,
+  "avgRank": 3,
+  "firstRate": 0,
+  "noFourRate": 50,
+  "recentTen": {
+    "1": {
+      "p1": "manbin",
+      "score1": 33600,
+      "p2": "ysc",
+      "score2": 31700,
+      "p3": "yy",
+      "score3": 18800,
+      "p4": "lignum",
+      "score4": 15900
+    },
+    "2": {
+      "p1": "manbin",
+      "score1": 42200,
+      "p2": "lignum",
+      "score2": 19800,
+      "p3": "yy",
+      "score3": 19400,
+      "p4": "ysc",
+      "score4": 18600
+    }
+  }
+}
