@@ -62,6 +62,18 @@ export default function UserDetail() {
     { label: '避四率', value: `${Number(user.noFourRate).toFixed(2)}%` },
   ]
 
+  const recentMatches = Object.entries(user.recentTen || {})
+  .sort(([a], [b]) => Number(a) - Number(b))
+  .map(([matchId, match]) => ({
+    matchId,
+    players: [
+      { rank: 1, name: match.p1, score: match.score1 },
+      { rank: 2, name: match.p2, score: match.score2 },
+      { rank: 3, name: match.p3, score: match.score3 },
+      { rank: 4, name: match.p4, score: match.score4 },
+    ],
+  }))
+
   return (
     <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '36px' }}>
       {/* 顶部返回按钮与雀士名称 */}
@@ -122,7 +134,7 @@ export default function UserDetail() {
                 style={{
                   fontSize: '1.25rem',
                   fontWeight: '700',
-                  color: item.label === '段位分' && user.score > 0 ? '#16a34a' : '#0f172a',
+                  color: item.label === '段位分' ? user.score > 0 ? '#16a34a' : user.score < 0 ? '#dc2626' : '#0f172a' : '#0f172a',
                 }}
               >
                 {item.value}
@@ -133,60 +145,199 @@ export default function UserDetail() {
       </section>
 
       {/* Section 2：最近10场半庄 */}
-        <section>
-          {/* 主标题 */}
-          <div style={{ marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ width: '4px', height: '20px', backgroundColor: '#64748b', borderRadius: '2px' }} />
-            <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: '700', color: '#0f172a' }}>
-              最近10场半庄
-            </h2>
-          </div>
+      <section>
+        {/* 主标题 */}
+        <div style={{ marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <span style={{ width: '4px', height: '20px', backgroundColor: '#64748b', borderRadius: '2px' }} />
+          <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: '700', color: '#0f172a' }}>
+            最近10场半庄
+          </h2>
+        </div>
 
-          {/* 上下堆叠容器：每个图表独占一行，宽敞清晰 */}
+        {/* 上下堆叠容器：每个图表独占一行，宽敞清晰 */}
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '20px',
+          }}
+        >
+          {/* 子卡片 1：得点推移 */}
           <div
             style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '20px',
+              padding: '16px',
+              backgroundColor: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '8px',
             }}
           >
-            {/* 子卡片 1：得点推移 */}
-            <div
-              style={{
-                padding: '16px',
-                backgroundColor: '#ffffff',
-                border: '1px solid #e2e8f0',
-                borderRadius: '8px',
-              }}
-            >
-              <div style={{ marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ width: '3px', height: '16px', backgroundColor: '#94a3b8', borderRadius: '2px' }} />
-                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: '600', color: '#334155' }}>
-                  得点推移
-                </h3>
-              </div>
-              <RecentTenScoreChart recentTen={user.recentTen} userName={user.name} />
+            <div style={{ marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ width: '3px', height: '16px', backgroundColor: '#94a3b8', borderRadius: '2px' }} />
+              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: '600', color: '#334155' }}>
+                得点推移
+              </h3>
+            </div>
+            <RecentTenScoreChart recentTen={user.recentTen} userName={user.name} />
+          </div>
+
+          {/* 子卡片 2：顺位推移 */}
+          <div
+            style={{
+              padding: '16px',
+              backgroundColor: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '8px',
+            }}
+          >
+            <div style={{ marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ width: '3px', height: '16px', backgroundColor: '#94a3b8', borderRadius: '2px' }} />
+              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: '600', color: '#334155' }}>
+                顺位推移
+              </h3>
+            </div>
+            <RecentTenRankChart recentTen={user.recentTen} userName={user.name} />
+          </div>
+
+          {/* 子卡片 3：半庄明细 */}
+          <div
+            style={{
+              padding: '16px',
+              backgroundColor: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '8px',
+            }}
+          >
+            <div style={{ marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ width: '3px', height: '16px', backgroundColor: '#94a3b8', borderRadius: '2px' }} />
+              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: '600', color: '#334155' }}>
+                半庄明细
+              </h3>
             </div>
 
-            {/* 子卡片 2：顺位推移 */}
-            <div
-              style={{
-                padding: '16px',
-                backgroundColor: '#ffffff',
-                border: '1px solid #e2e8f0',
-                borderRadius: '8px',
-              }}
-            >
-              <div style={{ marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ width: '3px', height: '16px', backgroundColor: '#94a3b8', borderRadius: '2px' }} />
-                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: '600', color: '#334155' }}>
-                  顺位推移
-                </h3>
+            {recentMatches.length === 0 ? (
+              <div
+                style={{
+                  backgroundColor: '#ffffff',
+                  border: '1px dashed #cbd5e1',
+                  borderRadius: '12px',
+                  padding: '32px 24px',
+                  textAlign: 'center',
+                  color: '#94a3b8',
+                  fontSize: '0.95rem',
+                }}
+              >
+                暂无对局记录
               </div>
-              <RecentTenRankChart recentTen={user.recentTen} userName={user.name} />
-            </div>
+            ) : (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  gap: '16px',
+                }}
+              >
+                {recentMatches.map((match) => (
+                  <div
+                    key={match.matchId}
+                    style={{
+                      minWidth: 0,
+                      padding: '16px 18px',
+                      backgroundColor: '#ffffff',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: '12px',
+                      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
+                    }}
+                  >
+                    {/* 卡片头部：场次编号 */}
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        marginBottom: '10px',
+                        paddingBottom: '8px',
+                        borderBottom: '1px solid #f1f5f9',
+                        fontSize: '0.85rem',
+                        fontWeight: '600',
+                        color: '#64748b',
+                      }}
+                    >
+                      <span>第 {match.matchId} 场</span>
+                    </div>
+
+                    {/* 4位雀士顺位与得点列表 */}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                      {match.players.map((p) => {
+                        const isCurrentUser = p.name === user.name
+                        return (
+                          <div
+                            key={p.rank}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              padding: '6px 10px',
+                              borderRadius: '6px',
+                              backgroundColor: isCurrentUser ? '#eff6ff' : 'transparent',
+                              fontWeight: isCurrentUser ? '700' : '500',
+                              color: isCurrentUser ? '#1d4ed8' : '#334155',
+                              fontSize: '0.95rem',
+                            }}
+                          >
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                              <span
+                                style={{
+                                  width: '20px',
+                                  height: '20px',
+                                  borderRadius: '4px',
+                                  backgroundColor:
+                                    p.rank === 1
+                                      ? '#fef3c7'
+                                      : p.rank === 4
+                                        ? '#fee2e2'
+                                        : '#f1f5f9',
+                                  color:
+                                    p.rank === 1
+                                      ? '#b45309'
+                                      : p.rank === 4
+                                        ? '#dc2626'
+                                        : '#64748b',
+                                  fontSize: '0.78rem',
+                                  fontWeight: '700',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  flexShrink: 0,
+                                }}
+                              >
+                                {p.rank}
+                              </span>
+                              <span
+                                style={{
+                                  whiteSpace: 'nowrap',
+                                  overflow: 'hidden',
+                                  textOverflow: 'ellipsis',
+                                }}
+                              >
+                                {p.name}
+                              </span>
+                            </div>
+
+                            <span style={{ fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}>
+                              {p.score.toLocaleString()}
+                            </span>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}  
           </div>
-        </section>
+        </div>
+      </section>
+
       {/* Section 3：历史记录（荣誉展示） */}
       <section>
         {/* Gold 专属金色动态发光与流光动画 */}
